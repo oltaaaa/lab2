@@ -1,0 +1,36 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/manrope';
+
+@theme inline {
+  --font-sans: 'Manrope Variable', system-ui, sans-serif;
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-ink: #17211f;
+  --color-muted: #5b6865;
+  --color-line: #dde3e1;
+  --color-canvas: #f5f7f6;
+  --radius-box: var(--box-radius);
+}
+/* The CMS "theme" block changes these three values */
+:root { --primary: #0f766e; --on-primary: #ffffff; --box-radius: 12px; }
+
+@layer base {
+  body { @apply bg-canvas text-ink font-sans antialiased; }
+  h1, h2, h3 { text-wrap: balance; }
+  button, select, summary { cursor: pointer; }
+  :disabled { cursor: not-allowed; }
+  :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+  dialog { margin: auto; }
+  dialog::backdrop { background: rgb(15 25 23 / 0.5); }
+}
+@layer components {
+  .btn, .btn-primary, .btn-plain, .btn-danger { @apply inline-flex items-center justify-center gap-2 rounded-box px-4 h-10 text-sm font-semibold transition-colors disabled:opacity-50 whitespace-nowrap; }
+  .btn-primary { @apply bg-primary text-on-primary hover:brightness-90; }
+  .btn-plain { @apply bg-white border border-line hover:bg-canvas; }
+  .btn-danger { @apply bg-white border border-red-200 text-red-700 hover:bg-red-50; }
+  .btn-icon { @apply inline-flex items-center justify-center size-9 rounded-box hover:bg-black/5; }
+  .input { @apply w-full h-10 rounded-box border border-line bg-white px-3 text-sm disabled:bg-canvas; }
+  textarea.input { @apply h-auto py-2; }
+  .card { @apply bg-white border border-line rounded-box; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
